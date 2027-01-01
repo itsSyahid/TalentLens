@@ -1,0 +1,682 @@
+@import "tailwindcss";
+:root {
+  --bg: #080d17;
+  --card: #111a2b;
+  --panel: #0c1423;
+  --line: #243149;
+  --sub: #a2b1cb;
+  --fg: #f8fafc;
+  --blue: #78adff;
+  --green: #32d6a4;
+  --warn: #ffbf57;
+  color-scheme: dark;
+}
+.light {
+  --bg: #f6f9ff;
+  --panel: white;
+  --card: white;
+  --line: #dce4f3;
+  --sub: #50617b;
+  --fg: #111827;
+  --blue: #1d59ca;
+  --green: #007958;
+  --warn: #945300;
+  color-scheme: light;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px/1.6 "Inter Variable",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+button,
+a {
+  cursor: pointer;
+  transition: 0.2s;
+}
+button,
+nav,
+header,
+.row,
+h3,
+.previewbar,
+.previewbar b,
+.legend,
+form,
+.langs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  display: inline-flex;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-weight: 550;
+  justify-content: center;
+  max-width: 100%;
+}
+button:hover,
+.active {
+  background: #4387fa18;
+  color: var(--blue);
+}
+a {
+  color: var(--blue);
+}
+a:hover {
+  text-decoration: underline;
+}
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+input {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--bg);
+}
+.primary {
+  background: #276af1;
+  color: white;
+  box-shadow:
+    inset 0 1px #ffffff40,
+    0 4px 18px #226bff26;
+  padding: 11px 18px;
+}
+.primary:hover {
+  color: white;
+  background: #3b82f6;
+  transform: translateY(-1px);
+}
+header {
+  max-width: 1220px;
+  margin: auto;
+  height: 78px;
+  padding: 0 28px;
+  gap: 18px;
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  font-weight: 750;
+  margin-right: auto;
+  padding: 0;
+}
+.brand svg {
+  width: 34px;
+  height: 34px;
+  color: #4f91ff;
+  stroke-width: 2.4;
+}
+nav {
+  margin: auto;
+  gap: 34px;
+  color: var(--sub);
+}
+nav a {
+  color: inherit;
+}
+.landing {
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(
+    ellipse 46% 460px at 50% 180px,
+    #2458c522,
+    transparent
+  );
+}
+.landing:before {
+  position: absolute;
+  content: "";
+  inset: 0 0 auto;
+  height: 690px;
+  z-index: -2;
+  background-image:
+    linear-gradient(#647fa516 1px, transparent 1px),
+    linear-gradient(90deg, #647fa516 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(black, transparent);
+}
+.wave {
+  position: absolute;
+  top: 16px;
+  width: 100%;
+  height: 530px;
+  z-index: -1;
+}
+.hero {
+  text-align: center;
+  padding: 68px 16px 42px;
+}
+.badge,
+.label,
+.previewbar span {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: var(--blue);
+  border: 1px solid #4789ff45;
+  background: #3377ff12;
+  padding: 6px 13px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+.badge span,
+i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #478fff;
+}
+.badge span {
+  box-shadow: 0 0 12px #398bff;
+}
+h1 {
+  font-size: clamp(42px, 6.5vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.067em;
+  font-weight: 760;
+  margin: 24px 0 20px;
+}
+em {
+  font-style: normal;
+  background: linear-gradient(105deg, #4798ff 10%, #627dff 52%, #a47aff);
+  background-clip: text;
+  color: transparent;
+}
+p {
+  color: var(--sub);
+  margin: 12px 0;
+}
+.hero p {
+  max-width: 665px;
+  font-size: 17px;
+  margin: 0 auto 28px;
+  line-height: 1.65;
+}
+.analyze {
+  margin: 24px auto 12px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid #5376a58a;
+  max-width: 704px;
+  color: var(--sub);
+  box-shadow:
+    0 0 0 5px #457cff09,
+    0 12px 42px #004bcc18;
+}
+.analyze:focus-within {
+  border-color: #4387ff;
+}
+.analyze input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--fg);
+  font-family: "JetBrains Mono Variable";
+  font-size: 14px;
+}
+.analyze button {
+  padding: 14px 23px;
+}
+.demo {
+  margin-top: 5px;
+  color: var(--sub);
+}
+.demo svg:first-child {
+  color: var(--blue);
+  width: 15px;
+}
+.preview,
+#features,
+#how,
+.landing > section {
+  width: min(1120px, 94%);
+  margin: 0 auto 56px;
+}
+.preview {
+  background: var(--panel);
+  border: 1px solid #547bb669;
+  border-radius: 20px;
+  box-shadow:
+    0 -12px 75px #2966fd14,
+    0 0 0 6px #668eef0a;
+  padding: 0 22px 22px;
+}
+.previewbar {
+  height: 60px;
+  gap: 7px;
+}
+.previewbar i {
+  background: #52617c;
+  width: 10px;
+  height: 10px;
+}
+.previewbar b {
+  margin-left: 16px;
+  font: 14px "JetBrains Mono Variable";
+}
+.previewbar span {
+  margin-left: auto;
+  padding: 3px 10px;
+}
+.metrics,
+.plots,
+.two {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.preview .metrics {
+  margin: 0;
+}
+.plots {
+  grid-template-columns: 1.24fr 1fr 0.72fr;
+}
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+section,
+dialog {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+}
+article > section {
+  margin-top: 18px;
+}
+.metrics section {
+  padding: 16px 18px;
+}
+.metrics strong {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+.metrics small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.metrics svg,
+h3 svg {
+  color: var(--blue);
+}
+.metrics section:first-child svg {
+  color: #fbbf24;
+}
+.metrics section:nth-child(3) svg {
+  color: #ac87fc;
+}
+small,
+summary {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+}
+summary {
+  cursor: pointer;
+}
+h3 {
+  font-weight: 620;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 700;
+  margin: 16px 0;
+}
+.ring {
+  width: 140px;
+  max-width: 100%;
+  position: relative;
+  flex: none;
+}
+.ring svg {
+  transform: rotate(-90deg);
+  fill: none;
+  width: 100%;
+}
+.ring > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 24px;
+  pointer-events: none;
+}
+.ring small {
+  font-weight: 400;
+  font-size: 11px;
+}
+.health {
+  margin: auto;
+}
+.health > div {
+  font-size: 32px;
+}
+.langs {
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.legend {
+  width: 100%;
+  font-size: 12px;
+  padding: 5px;
+  justify-content: start;
+  flex-wrap: wrap;
+}
+.legend b {
+  margin-left: auto;
+}
+.legend i {
+  flex: none;
+}
+.plots section,
+.two section {
+  padding-bottom: 38px;
+}
+.recharts-wrapper + details[open] {
+  background: var(--card);
+  position: relative;
+  z-index: 2;
+  max-height: 120px;
+  overflow: auto;
+}
+footer {
+  text-align: center;
+  padding: 48px 12px;
+  color: var(--sub);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+}
+aside {
+  background: var(--panel);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 22px 14px;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+aside button,
+dialog button,
+.listing button {
+  display: flex;
+  justify-content: start;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+}
+aside .brand {
+  padding: 0 12px;
+  margin-bottom: 36px;
+}
+.workspace header {
+  border-bottom: 1px solid var(--line);
+  max-width: none;
+}
+.workspace header b {
+  margin-right: auto;
+}
+article {
+  padding: 24px 4%;
+  max-width: 1450px;
+  margin: auto;
+}
+.mobile {
+  display: none;
+}
+.row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.row small {
+  width: 100%;
+}
+code,
+pre,
+.listing {
+  font:
+    13px/1.7 "JetBrains Mono Variable",
+    monospace;
+}
+.listing,
+pre {
+  max-height: 480px;
+  overflow: auto;
+}
+pre {
+  padding: 16px;
+  border-radius: 10px;
+}
+.heat {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 14px);
+  grid-auto-columns: 14px;
+  gap: 4px;
+  overflow: auto;
+}
+.heat button {
+  padding: 0;
+  border-radius: 3px;
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+td,
+th {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+progress {
+  width: 100%;
+  accent-color: #448aff;
+  display: block;
+  margin: 10px 0;
+}
+dialog {
+  margin: auto;
+  width: min(90%, 420px);
+  color: inherit;
+}
+dialog::backdrop,
+.loading {
+  background: #020713aa;
+  backdrop-filter: blur(5px);
+}
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+}
+.loading section {
+  width: min(390px, 90vw);
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 4%;
+  max-width: 92%;
+  z-index: 20;
+}
+[role="alert"] {
+  color: var(--warn) !important;
+}
+@media (max-width: 1200px) {
+  .workspace .metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .workspace .plots {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 960px) {
+  .plots,
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  nav {
+    display: none;
+  }
+  .workspace {
+    display: block;
+  }
+  aside {
+    display: none;
+  }
+  aside.open {
+    display: block;
+    position: fixed;
+    top: 65px;
+    bottom: 0;
+    height: auto;
+    z-index: 5;
+  }
+  .mobile {
+    display: flex;
+  }
+  header {
+    height: 65px;
+  }
+}
+@media (max-width: 650px) {
+  .metrics,
+  .workspace .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .metrics section {
+    padding: 10px;
+  }
+  .metrics small {
+    font-size: 11px;
+  }
+  .metrics strong {
+    font-size: 21px;
+  }
+  header {
+    padding: 0 10px;
+    gap: 2px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand svg {
+    width: 27px;
+  }
+  header .primary {
+    font-size: 12px;
+    padding: 9px;
+  }
+  header .primary svg,
+  .previewbar i,
+  .workspace header svg.lucide-command {
+    display: none;
+  }
+  .hero {
+    padding: 48px 14px 26px;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+  .analyze {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .analyze button {
+    width: 100%;
+  }
+  .analyze input {
+    font-size: 11px;
+    padding: 6px 0;
+  }
+  .preview {
+    padding: 0 10px 10px;
+  }
+  .previewbar b {
+    margin: 0;
+    font-size: 12px;
+  }
+  .wave {
+    opacity: 0.5;
+  }
+  .workspace header button {
+    padding: 7px;
+  }
+  section {
+    padding: 15px;
+  }
+  td,
+  th {
+    padding: 5px;
+  }
+  .ring {
+    width: 118px;
+  }
+}
+@media print {
+  body {
+    --bg: white;
+    --card: white;
+    --fg: black;
+    --sub: #333;
+    color-scheme: light;
+    font-size: 12px;
+  }
+  aside,
+  header,
+  button,
+  footer {
+    display: none !important;
+  }
+  .workspace {
+    display: block;
+  }
+  a:after {
+    content: " " attr(href);
+  }
+  article {
+    padding: 0;
+    opacity: 1 !important;
+  }
+  section {
+    padding: 8px;
+  }
+  p {
+    margin: 4px 0;
+  }
+}

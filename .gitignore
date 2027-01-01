@@ -1,0 +1,11 @@
+frontend/node_modules/
+backend/public/ui/
+backend/database/*.sqlite
+.env
+*.log
+frontend/test-*.png
+backend/database/*.sqlite*
+backend/storage/framework/cache/data/*/
+backend/storage/logs/*.log
+backend/.env.*
+!backend/.env.example

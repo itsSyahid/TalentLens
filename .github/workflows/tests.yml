@@ -1,0 +1,31 @@
+name: TalentLens
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - working-directory: backend
+        run: |
+          cp .env.example .env
+          touch database/database.sqlite
+          composer install --no-interaction
+          php artisan key:generate
+          php artisan migrate
+          php artisan test
+      - working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          (cd ../backend && php artisan serve --port=8190) &
+          sleep 4
+          node smoke.mjs
